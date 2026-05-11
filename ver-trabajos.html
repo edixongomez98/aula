@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Trabajos Entregados</title>
+    <style>
+        body { font-family: system-ui; background: #f5f5f5; padding: 2rem; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { border: 1px solid #ddd; padding: 0.8rem; text-align: left; }
+        th { background: #1e3e5c; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h1>📋 Trabajos Entregados</h1>
+    <table id="tablaTrabajos">
+        <thead>
+            <tr><th>Fecha</th><th>Materia</th><th>Unidad</th><th>Estudiante</th><th>Tipo</th><th>Archivo/Enlace</th></tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <script>
+        const trabajos = JSON.parse(localStorage.getItem('trabajosEntregados') || '[]');
+        const tbody = document.querySelector('#tablaTrabajos tbody');
+        trabajos.reverse().forEach(t => {
+            const row = tbody.insertRow();
+            row.insertCell(0).textContent = t.fecha;
+            row.insertCell(1).textContent = t.materia;
+            row.insertCell(2).textContent = `Unidad ${t.unidad}: ${t.tituloUnidad}`;
+            row.insertCell(3).textContent = t.estudiante;
+            row.insertCell(4).textContent = t.tipoEntrega === 'pdf' ? '📄 PDF' : '🔗 Enlace';
+            if (t.tipoEntrega === 'pdf') {
+                row.insertCell(5).textContent = t.archivoNombre || 'PDF guardado';
+            } else {
+                row.insertCell(5).innerHTML = `<a href="${t.enlace}" target="_blank">${t.enlace}</a>`;
+            }
+        });
+    </script>
+</body>
+</html>
